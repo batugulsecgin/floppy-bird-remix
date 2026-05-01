@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dx8kkeuob2aki"]
+
+[ext_resource type="Script" uid="uid://bv8cu0alnx1x" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bnu06rcwjxtsr" path="res://scenes/bird.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://do8506jqspgf2" path="res://scenes/pipes.tscn" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://d3gq62w7sguv0" path="res://assets/UI/message.png" id="4_iywne"]
+[ext_resource type="Texture2D" uid="uid://beugeq2flakkj" path="res://assets/UI/gameover.png" id="5_p57ef"]
+[ext_resource type="Texture2D" uid="uid://cprlktc2sa514" path="res://assets/Game Objects/background-day.png" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://o7h4tyw87mty" path="res://assets/Game Objects/base.png" id="7_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://y76nnwla4c7b" path="res://assets/Sound Efects/point.wav" id="8_0tnpc"]
+[ext_resource type="AudioStream" uid="uid://dr7qfwlyava7r" path="res://assets/Sound Efects/hit.wav" id="9_vtaks"]
+[ext_resource type="AudioStream" uid="uid://bya51l23vqdc3" path="res://assets/Sound Efects/die.wav" id="10_vtaks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
+size = Vector2(673, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gee14"]
+size = Vector2(644, 55)
+
+[node name="Game" type="Node2D" unique_id=819705151]
+position = Vector2(4, -62)
+script = ExtResource("1_lnu2h")
+pipe_scene = ExtResource("2_lnu2h")
+
+[node name="bird" parent="." unique_id=426890308 instance=ExtResource("1_yqjtg")]
+position = Vector2(78, 342)
+
+[node name="PipeSpawner" type="Timer" parent="." unique_id=1029491594]
+wait_time = 1.5
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2036083803]
+
+[node name="ScoreContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=504337483]
+offset_left = 141.0
+offset_top = 37.0
+offset_right = 188.0
+offset_bottom = 83.0
+theme_override_constants/separation = 3
+
+[node name="StartMessage" type="TextureRect" parent="CanvasLayer" unique_id=637254548]
+offset_top = -147.0
+offset_right = 321.0
+offset_bottom = 318.79892
+texture = ExtResource("4_iywne")
+
+[node name="GameOverMessage" type="TextureRect" parent="CanvasLayer" unique_id=1259961392]
+offset_left = 10.0
+offset_top = 298.0
+offset_right = 316.2857
+offset_bottom = 365.0
+texture = ExtResource("5_p57ef")
+
+[node name="BackgroundDay" type="Sprite2D" parent="CanvasLayer" unique_id=1346410239]
+light_mask = 0
+visibility_layer = 0
+position = Vector2(161.5, 243)
+scale = Vector2(1.1145834, 0.92578125)
+texture = ExtResource("6_p57ef")
+
+[node name="SkyBackground" type="ParallaxBackground" parent="." unique_id=536304216]
+layer = -1
+
+[node name="BackgroundLayer" type="ParallaxLayer" parent="SkyBackground" unique_id=636663054]
+z_index = -2
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(321, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="SkyBackground/BackgroundLayer" unique_id=1330643541]
+position = Vector2(159, 237)
+scale = Vector2(1.1178386, 1.1178386)
+texture = ExtResource("6_p57ef")
+
+[node name="GroundArea" type="Area2D" parent="." unique_id=174580738]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundArea" unique_id=897538941]
+position = Vector2(330, 521)
+shape = SubResource("RectangleShape2D_u5sy4")
+
+[node name="GroundBackground" type="ParallaxBackground" parent="." unique_id=1988652207]
+layer = 1
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="GroundBackground" unique_id=1757462433]
+motion_mirroring = Vector2(332, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundBackground/ParallaxLayer" unique_id=1173799439]
+position = Vector2(167, 461)
+texture = ExtResource("7_u5sy4")
+
+[node name="PhysicalGround" type="StaticBody2D" parent="." unique_id=2002720904]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicalGround" unique_id=1702086850]
+position = Vector2(316, 495)
+shape = SubResource("RectangleShape2D_gee14")
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="." unique_id=544673459]
+stream = ExtResource("8_0tnpc")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=384709924]
+stream = ExtResource("9_vtaks")
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=991211125]
+stream = ExtResource("10_vtaks")
+
+[connection signal="timeout" from="PipeSpawner" to="." method="_on_pipe_spawner_timeout"]
+[connection signal="body_entered" from="GroundArea" to="." method="_on_ground_area_body_entered"]

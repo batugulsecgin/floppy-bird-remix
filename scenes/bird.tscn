@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bnu06rcwjxtsr"]
+
+[ext_resource type="Script" uid="uid://vedxrrr42jer" path="res://scripts/bird.gd" id="1_3po83"]
+[ext_resource type="Texture2D" uid="uid://clhc76wiev0fb" path="res://assets/Game Objects/yellowbird-downflap.png" id="1_kqhkv"]
+[ext_resource type="Texture2D" uid="uid://mdvdi7lgw0qh" path="res://assets/Game Objects/yellowbird-midflap.png" id="2_b7mtg"]
+[ext_resource type="Texture2D" uid="uid://dbn8gh0ay72c1" path="res://assets/Game Objects/yellowbird-upflap.png" id="3_bdh3x"]
+[ext_resource type="AudioStream" uid="uid://cvoq6ligacki2" path="res://assets/Sound Efects/wing.wav" id="3_hq4t0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jggmu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b7mtg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bdh3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_kqhkv")
+}],
+"loop": true,
+"name": &"flap",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_twsrt"]
+height = 28.0
+
+[node name="bird" type="CharacterBody2D" unique_id=426890308]
+script = ExtResource("1_3po83")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=228875668]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jggmu")
+animation = &"flap"
+autoplay = "flap"
+frame_progress = 0.9765273
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=484613869]
+light_mask = 2
+visibility_layer = 2
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_twsrt")
+
+[node name="FlapSound" type="AudioStreamPlayer2D" parent="." unique_id=940355570]
+stream = ExtResource("3_hq4t0")
